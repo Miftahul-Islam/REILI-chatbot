@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REILI - AI Chatbot for Professionals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #050505;
+        color: #e0e0e0;
+      }
+
+      /* New Spotlight Text Reveal Animation */
+      @keyframes spotlight-reveal {
+        0% {
+          background-position: -200% 50%;
+          background-image: radial-gradient(circle at center, white 30%, rgba(255,255,255,0.5) 60%, transparent 80%);
+          background-size: 300px 300px;
+        }
+        80% {
+          background-position: 300% 50%;
+          background-image: radial-gradient(circle at center, white 30%, rgba(255,255,255,0.5) 60%, transparent 80%);
+          background-size: 300px 300px;
+        }
+        100% {
+          background-position: 0 0;
+          background-image: linear-gradient(white, white);
+          background-size: 100% 100%;
+        }
+      }
+
+      .animate-spotlight-reveal {
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+        background-repeat: no-repeat;
+        animation-name: spotlight-reveal;
+        animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+        animation-fill-mode: forwards;
+      }
+
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-up {
+        opacity: 0;
+        animation: fade-in-up 1s ease-out forwards;
+      }
+      
+      @keyframes fade-in-slide-up {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-slide-up {
+        animation: fade-in-slide-up 0.3s ease-out forwards;
+      }
+
+      /* Loading/Success Animation */
+      .loader-container { width: 48px; height: 48px; }
+      .spinner-arc {
+          transform-origin: center;
+          animation: spin 1.5s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .loader-group, .success-group {
+          animation-duration: 5s;
+          animation-iteration-count: infinite;
+      }
+      .loader-group { animation-name: loader-main-animation; }
+      .success-group { animation-name: success-main-animation; }
+
+      /* Smoother fade transitions for loader */
+      @keyframes loader-main-animation {
+        0%, 45% { opacity: 1; }
+        50% { opacity: 0; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes success-main-animation {
+        0%, 50% { opacity: 0; }
+        55%, 95% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      .checkmark-path {
+        stroke-dasharray: 24;
+        stroke-dashoffset: 24;
+        animation: draw-check 5s infinite;
+        animation-timing-function: ease-in-out;
+      }
+      
+      /* Synced checkmark draw with success fade-in */
+      @keyframes draw-check {
+        0%, 55% { stroke-dashoffset: 24; }
+        65% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 0; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.4",
+    "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.44.4/+esm"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
